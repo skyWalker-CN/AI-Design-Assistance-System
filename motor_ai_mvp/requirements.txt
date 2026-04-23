@@ -1,0 +1,65 @@
+# ==========================================
+# 电机 AI 设计助手 - Python 依赖包
+# ==========================================
+# 使用方法：
+#   conda create -n motor-ai-mvp-2 python=3.11 -y
+#   conda activate motor-ai-mvp-2
+#   pip install -r requirements.txt
+# ==========================================
+
+# FastAPI 框架及 ASGI 服务器
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+
+# 数据验证和配置管理
+pydantic==2.9.2
+pydantic-settings==2.3.1
+
+# 数据库 ORM 及迁移
+sqlalchemy==2.0.36
+alembic==1.13.1
+
+# 密码加密和 JWT 认证
+bcrypt==4.1.2
+python-jose[cryptography]==3.3.0
+
+# HTTP 客户端（用于调用 Ollama LLM）
+httpx==0.27.0
+
+# 模板引擎和文件上传
+jinja2==3.1.4
+python-multipart==0.0.12
+
+# 结构化日志
+structlog==24.1.0
+
+# ========== 以下为可选依赖，按需启用 ==========
+
+# Redis 支持（用于会话缓存/限流/Celery Broker）
+# redis==5.0.4
+
+# PostgreSQL 支持（生产环境数据库）
+# asyncpg==0.29.0
+# psycopg2-binary==2.9.9
+
+# Milvus 向量数据库（用于大规模 RAG 检索）
+# pymilvus==2.4.1
+
+# MinIO 对象存储（用于文件存储）
+# minio==7.2.7
+
+# LDAP 认证（用于内网 AD 集成）
+# ldap3==2.9.1
+
+# Celery 异步任务
+# celery[redis]==5.3.6
+
+# Prometheus 监控指标
+# prometheus-fastapi-instrumentator==7.0.0
+
+# 文档解析（用于 PDF/Word 上传）
+# PyMuPDF==1.24.3
+# python-docx==1.1.2
+
+# Tiktoken（用于 token 计数）
+# tiktoken==0.7.0

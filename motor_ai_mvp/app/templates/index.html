@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Motor AI</h1>
+        <p class="muted">电机设计助手正式版骨架</p>
+        <p class="muted">Version {{ app_version }}</p>
+      </div>
+
+      <section class="panel">
+        <h2>登录</h2>
+        <form id="login-form">
+          <input name="username" placeholder="用户名" value="admin">
+          <input name="password" type="password" placeholder="密码" value="admin123">
+          <button type="submit">登录</button>
+        </form>
+        <button id="logout-btn" class="ghost">退出登录</button>
+        <div id="user-box" class="muted">未登录</div>
+      </section>
+
+      <section class="panel">
+        <h2>知识库选择</h2>
+        <div id="kb-list" class="list"></div>
+        <button id="new-conv-btn">新建会话</button>
+      </section>
+
+      <section class="panel">
+        <h2>会话列表</h2>
+        <div id="conv-list" class="list"></div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <strong>双阶段问答 + 知识库管理 + 管理后台</strong>
+          <div class="muted">初答参考、知识库复核、审计查询、配置管理已统一到同一页面</div>
+        </div>
+        <button id="refresh-btn">刷新数据</button>
+      </header>
+
+      <section class="grid">
+        <div class="panel tall">
+          <h2>智能问答</h2>
+          <div id="draft-box" class="draft"></div>
+          <div id="messages" class="messages"></div>
+          <form id="chat-form" class="chat-form">
+            <textarea id="question" placeholder="例如：7.5kW 380V 1500rpm 电机效率不达标时优先检查哪些参数？"></textarea>
+            <button type="submit">发送流式问答</button>
+          </form>
+        </div>
+
+        <div class="panel tall">
+          <h2>业务与管理</h2>
+
+          <div class="tabs">
+            <button class="tab active" data-tab="dashboard">概览</button>
+            <button class="tab" data-tab="documents">文档</button>
+            <button class="tab" data-tab="design">设计检索</button>
+            <button class="tab" data-tab="admin">管理</button>
+          </div>
+
+          <div class="tab-body active" id="tab-dashboard">
+            <pre id="dashboard" class="preview"></pre>
+          </div>
+
+          <div class="tab-body" id="tab-documents">
+            <form id="upload-form">
+              <label>上传文档到当前选中知识库</label>
+              <input id="source-url" placeholder="来源链接，例如 pdm://...">
+              <input id="file" type="file">
+              <button type="submit">上传文档</button>
+            </form>
+            <button id="load-docs-btn" class="ghost">查看当前知识库文档</button>
+            <pre id="document-list" class="preview"></pre>
+          </div>
+
+          <div class="tab-body" id="tab-design">
+            <form id="design-form">
+              <textarea id="design-json" placeholder='请输入设计参数 JSON，例如 {"power_rating":7.5,"voltage":380,"speed":1500}'></textarea>
+              <button type="submit">执行设计检索</button>
+            </form>
+            <pre id="design-result" class="preview"></pre>
+          </div>
+
+          <div class="tab-body" id="tab-admin">
+            <form id="create-user-form">
+              <label>创建用户</label>
+              <input id="new-username" placeholder="用户名">
+              <input id="new-display-name" placeholder="显示名">
+              <input id="new-password" placeholder="密码" value="123456">
+              <input id="new-role-name" placeholder="角色" value="设计员">
+              <input id="new-permission" placeholder="权限等级 1-5" value="1">
+              <button type="submit">创建用户</button>
+            </form>
+
+            <form id="create-kb-form">
+              <label>创建知识库</label>
+              <input id="kb-name" placeholder="知识库名称">
+              <input id="kb-domain" placeholder="业务域" value="motor">
+              <input id="kb-permission" placeholder="权限等级 1-5" value="1">
+              <textarea id="kb-description" placeholder="知识库说明"></textarea>
+              <button type="submit">创建知识库</button>
+            </form>
+
+            <button id="load-audit-btn" class="ghost">查询审计日志</button>
+            <button id="load-config-btn" class="ghost">读取系统配置</button>
+            <pre id="admin-output" class="preview"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
